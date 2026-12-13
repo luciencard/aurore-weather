@@ -1,0 +1,41 @@
+// Aurore Weather - Fabric mod for Minecraft 26.4 (no mappings needed: 26.x ships unobfuscated)
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = "${project.mod_version}+${project.minecraft_version}"
+group = 'com.faissal.auroreweather'
+base { archivesName = 'aurore-weather' }
+
+// -Pdev adds a test helper (src/dev) that is never part of the released jar
+if (project.hasProperty('dev')) {
+	sourceSets.main.java.srcDir 'src/dev/java'
+	sourceSets.main.resources.srcDir 'src/dev/resources'
+}
+
+loom {
+	runs {
+		client {
+			// shared test game (has Iris, Sodium and the Aurore shaders)
+			runDir = '../custom-scoreboard/fabric/run'
+			programArgs '--width', '1280', '--height', '720'
+			if (project.hasProperty('playerName')) programArgs '--username', project.playerName
+			if (project.hasProperty('world')) programArgs '--quickPlaySingleplayer', project.world
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+}
+
+processResources {
+	def props = [version: project.mod_version, devMixin: project.hasProperty('dev') ? ', "aurore_weather.dev.mixins.json"' : '']
+	inputs.properties props
+	filesMatching('fabric.mod.json') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 25; it.options.encoding = 'UTF-8' }
+java { sourceCompatibility = JavaVersion.VERSION_25; targetCompatibility = JavaVersion.VERSION_25 }
+jar { from('LICENSE') }

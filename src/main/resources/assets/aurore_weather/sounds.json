@@ -1,0 +1,4 @@
+{
+  "wind": { "sounds": [ { "name": "aurore_weather:wind", "stream": true } ] },
+  "thunder.distant": { "sounds": [ "aurore_weather:thunder_distant1", "aurore_weather:thunder_distant2", "aurore_weather:thunder_distant3" ] }
+}
