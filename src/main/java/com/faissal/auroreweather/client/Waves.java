@@ -80,9 +80,34 @@ public final class Waves {
 		return 0.035 + (0.42 - 0.035) * Math.pow(s, 1.3);
 	}
 
-	/** How far the shader moved the water surface up or down at x, z. */
-	public static double offset(Level level, double x, double z) {
+	/** Open-sea swell, mirrors oceanAmplitude() / oceanSwell() in the shader. */
+	static double oceanAmplitude(Level level, double dist, double y) {
+		if (!com.faissal.auroreweather.Config.INSTANCE.oceanSwell) return 0.0;
+		double atSea = 1.0 - smooth(1.0, 2.5, Math.abs(y - 62.9));
+		double weather = Math.pow(level.getRainLevel(1.0f), 1.2) * (1.3 + 1.7 * Wind.storm(level, 1.0f));
+		return weather * atSea * smooth(12.0, 60.0, dist);
+	}
+
+	static double oceanSwell(Level level, double x, double z, float t) {
+		double a = Wind.angle(level);
+		double dx = Math.cos(a), dz = Math.sin(a);
+		double d2x = dx * 0.94 - dz * 0.34, d2z = dx * 0.34 + dz * 0.94;
+		double h = e((x * dx + z * dz) * 0.11 - t * 0.55) * 0.65 + e((x * d2x + z * d2z) * 0.17 - t * 0.72 + 2.0) * 0.35;
+		return h * 2.0 - 0.6;
+	}
+
+	private static double smooth(double a, double b, double v) {
+		double k = Math.clamp((v - a) / (b - a), 0.0, 1.0);
+		return k * k * (3 - 2 * k);
+	}
+
+	/** How far the shader moved the water surface up or down at x, z (camX/camZ: the camera). */
+	public static double offset(Level level, double x, double y, double z, double camX, double camZ) {
 		double amp = amplitude(level);
-		return swell(level, x, z, time()) * amp - amp * 0.35;
+		float t = time();
+		double o = swell(level, x, z, t) * amp - amp * 0.35;
+		double big = oceanAmplitude(level, Math.hypot(x - camX, z - camZ), y);
+		if (big > 0.001) o += oceanSwell(level, x, z, t) * big - big * 0.3;
+		return o;
 	}
 }

@@ -1,6 +1,6 @@
+*.log
 .gradle/
 build/
-run/
-*.log
-run-*/
 dist/
+run-*/
+run/

@@ -1,0 +1,59 @@
+// Aurore Weather for Forge. Same code as the Fabric version (../src/main). Pick the game with -Pmc=26.3
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+def mcVersion = project.findProperty('mc') ?: '26.4'
+def forgeVersion = ['26.4': '67.0.4', '26.3': '66.1.11'][mcVersion]
+if (forgeVersion == null) throw new GradleException("No Forge build for Minecraft ${mcVersion}")
+def forgeMajor = forgeVersion.tokenize('.')[0]
+
+version = "${mod_version}+forge-${mcVersion}"
+group = 'com.faissal.auroreweather'
+base { archivesName = 'aurore-weather' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+sourceSets.main {
+    java { srcDir '../src/main/java' }
+    resources { srcDir '../src/main/resources' }
+}
+
+minecraft {
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            args '--mixin.config', 'aurore_weather.mixins.json'
+            if (project.hasProperty('world')) args '--quickPlaySingleplayer', project.world
+            args '--username', 'Testeur'
+        }
+        register('client')
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${mcVersion}-${forgeVersion}")
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+processResources {
+    // resource / data pack formats of this Minecraft version
+    def packs = ['26.4': [104, 129], '26.3': [97, 121]][mcVersion]
+    def props = [mod_version: mod_version, forge_major: forgeMajor, mc_range: "[${mcVersion},${mcVersion}]",
+                 pack_min: packs.min(), pack_max: packs.max()]
+    inputs.properties props
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand props }
+}
+
+jar {
+    manifest { attributes('MixinConfigs': 'aurore_weather.mixins.json') }
+}

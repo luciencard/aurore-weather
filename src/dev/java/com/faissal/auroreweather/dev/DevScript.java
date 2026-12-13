@@ -62,6 +62,26 @@ public abstract class DevScript {
 					return;
 				} else if (l.startsWith("gui ")) {
 					if (mc.gui.hud.isHidden() != l.endsWith("off")) mc.gui.hud.toggle();
+				} else if (l.equals("tpocean")) {
+					// teleport to the nearest ocean, onto a small glass platform 8 blocks above the sea
+					IntegratedServer server = mc.getSingleplayerServer();
+					server.execute(() -> {
+						ServerPlayer p = server.getPlayerList().getPlayers().get(0);
+						net.minecraft.server.level.ServerLevel lv = (net.minecraft.server.level.ServerLevel) p.level();
+						var found = lv.findClosestBiome3d(h -> h.is(net.minecraft.tags.BiomeTags.IS_OCEAN) && !h.getRegisteredName().contains("frozen") && !h.getRegisteredName().contains("cold"), p.blockPosition(), 6400, 32, 64);
+						if (found == null) found = lv.findClosestBiome3d(h -> h.is(net.minecraft.tags.BiomeTags.IS_OCEAN), p.blockPosition(), 6400, 32, 64);
+						if (found == null) { System.out.println("[aw-test] no ocean found"); return; }
+						int x = found.getFirst().getX(), z = found.getFirst().getZ();
+						for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++)
+							lv.setBlockAndUpdate(new net.minecraft.core.BlockPos(x + i, 70, z + j), net.minecraft.world.level.block.Blocks.GLASS.defaultBlockState());
+						p.teleportTo(x + 0.5, 71, z + 0.5);
+						ax = x; az = z;
+						System.out.println("[aw-test] ocean at " + x + " " + z);
+					});
+					waitTicks = 80;
+					return;
+				} else if (l.startsWith("view ")) {
+					mc.options.setCameraType(net.minecraft.client.CameraType.values()[Integer.parseInt(l.substring(5).trim())]);
 				} else if (l.equals("stats")) {
 					System.out.println("[aw-test] distant bolts=" + com.faissal.auroreweather.client.ClientWeather.distantBolts + " cloud flashes=" + com.faissal.auroreweather.client.ClientWeather.cloudFlashes);
 				} else if (l.equals("quit")) {

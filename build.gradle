@@ -7,11 +7,14 @@ plugins {
 def mcVersion = project.findProperty('mc') ?: project.minecraft_version
 def mcRange = [ '26.4': '>=26.4 <26.5', '26.3': '>=26.3 <26.4' ][mcVersion] ?: "~${mcVersion}"
 
-version = "${project.mod_version}+${mcVersion}"
+version = "${project.mod_version}+fabric-${mcVersion}"
 group = 'com.faissal.auroreweather'
 base { archivesName = 'aurore-weather' }
 
 // -Pdev adds a test helper (src/dev) that is never part of the released jar
+sourceSets.main.java.srcDir 'src/fabric/java'
+sourceSets.main.resources.srcDir 'src/fabric/resources'
+
 if (project.hasProperty('dev')) {
 	sourceSets.main.java.srcDir 'src/dev/java'
 	sourceSets.main.resources.srcDir 'src/dev/resources'

@@ -3,7 +3,19 @@
   "minVersion": "0.8",
   "package": "com.faissal.auroreweather.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["EntityMixin", "LightningBoltMixin"],
-  "client": ["MinecraftMixin", "EntityRenderDispatcherMixin"],
-  "injectors": { "defaultRequire": 1 }
+  "mixins": [
+    "EntityMixin",
+    "LightningBoltMixin"
+  ],
+  "client": [
+    "MinecraftMixin",
+    "EntityRenderDispatcherMixin",
+    "LivingEntityRenderStateMixin",
+    "LivingEntityRendererMixin",
+    "ClientLevelMixin",
+    "GameRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

@@ -2,7 +2,6 @@ package com.faissal.auroreweather;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import net.fabricmc.loader.api.FabricLoader;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -32,13 +31,29 @@ public final class Config {
 	/** How strong the wind's effects are (0 = none, 1 = normal, 3 = very strong). */
 	public double windStrength = 1.0;
 
-	private static Path path() {
-		return FabricLoader.getInstance().getConfigDir().resolve("aurore-weather.json");
-	}
+	/** Huge rolling waves far out at sea when it rains (needs the Aurore Ultra shader to be seen). */
+	public boolean oceanSwell = true;
 
-	public static void load() {
+	/** Livelier walk, run and punch animations for players and mobs. */
+	public boolean animations = true;
+	/** Zombies (and husks, drowned...) shamble with their arms out and their head tilted. */
+	public boolean zombieWalk = true;
+	/** Players and mobs fall forward, backward or to the side when they die, and hit the ground. */
+	public boolean deathAnimations = true;
+	/** Players and mobs flinch back when they are hit. */
+	public boolean hurtFlinch = true;
+	/** Sand, gravel, snow, dirt... are kicked up under the feet; splashes on wet ground in the rain. */
+	public boolean footstepEffects = true;
+	/** Dust and squash when landing after a jump or a fall. */
+	public boolean landingEffects = true;
+	/** More debris and dust when a block breaks. */
+	public boolean breakEffects = true;
+	/** Small camera shake when landing hard or breaking a block next to you. */
+	public boolean cameraShake = true;
+
+	public static void load(Path configDir) {
 		Gson gson = new GsonBuilder().setPrettyPrinting().create();
-		Path p = path();
+		Path p = configDir.resolve("aurore-weather.json");
 		try {
 			if (Files.exists(p)) {
 				Config c = gson.fromJson(Files.readString(p), Config.class);

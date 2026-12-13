@@ -1,0 +1,44 @@
+// Aurore Weather for NeoForge. Same code as the Fabric version (../src/main). Pick the game with -Pmc=26.3
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+def mcVersion = project.findProperty('mc') ?: '26.4'
+def neoVersion = ['26.4': '26.4.0.21-beta', '26.3': '26.3.0.119'][mcVersion]
+if (neoVersion == null) throw new GradleException("No NeoForge build for Minecraft ${mcVersion}")
+def neoParts = neoVersion.tokenize('.')
+def neoMin = "${neoParts[0]}.${neoParts[1]}.0" + (neoVersion.endsWith('-beta') ? '-beta' : '')
+
+version = "${mod_version}+neoforge-${mcVersion}"
+group = 'com.faissal.auroreweather'
+base { archivesName = 'aurore-weather' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+sourceSets.main {
+    java { srcDir '../src/main/java' }
+    resources { srcDir '../src/main/resources' }
+}
+
+neoForge {
+    version = neoVersion
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('run')
+            if (project.hasProperty('world')) programArguments.addAll('--quickPlaySingleplayer', project.world)
+            programArguments.addAll('--username', 'Testeur')
+        }
+    }
+    mods {
+        aurore_weather { sourceSet(sourceSets.main) }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+processResources {
+    def props = [mod_version: mod_version, neo_min: neoMin, mc_range: "[${mcVersion},${mcVersion}]"]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}

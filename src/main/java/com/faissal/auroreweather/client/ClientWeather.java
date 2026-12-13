@@ -43,6 +43,7 @@ public final class ClientWeather {
 		LocalPlayer player = mc.player;
 		if (level == null || player == null || mc.isPaused()) return;
 		Waves.refresh();
+		Motion.tick(mc, level);
 		Config c = Config.INSTANCE;
 		boolean sky = level.dimensionType().hasSkyLight();
 
@@ -102,7 +103,7 @@ public final class ClientWeather {
 				double y = top + 0.9;
 				if (Waves.active()) {
 					if (Waves.swell(level, x, z, Waves.time()) < 0.75) continue; // only on the crests
-					y += Waves.offset(level, x, z);
+					y += Waves.offset(level, x, y, z, player.getX(), player.getZ());
 				} else if (RANDOM.nextFloat() > 0.3f) continue;
 				double v = 0.12 + 0.2 * storm * gust;
 				level.addParticle(ParticleTypes.SPLASH, x, y, z, dx * v, 0.08 + RANDOM.nextDouble() * 0.1, dz * v);
@@ -148,12 +149,14 @@ public final class ClientWeather {
 			surface = target.isInWater() && !target.isUnderWater();
 		}
 		if (!surface) return;
-		state.y += Waves.offset(level, x, z);
+		Entity me = Minecraft.getInstance().player;
+		double cx = me != null ? me.getX() : x, cz = me != null ? me.getZ() : z;
+		state.y += Waves.offset(level, x, y, z, cx, cz);
 		if (state instanceof BoatRenderState b && b.bubbleAngle == 0f) {
 			// the boat tilts with the slope of the wave
 			double a = Wind.angle(level);
 			double ax = Math.cos(a), az = Math.sin(a);
-			double slope = Waves.offset(level, x + ax, z + az) - Waves.offset(level, x - ax, z - az);
+			double slope = Waves.offset(level, x + ax, y, z + az, cx, cz) - Waves.offset(level, x - ax, y, z - az, cx, cz);
 			b.bubbleAngle = (float) Math.clamp(Math.toDegrees(Math.atan(slope / 2.0)) * 0.9, -16.0, 16.0);
 		}
 	}

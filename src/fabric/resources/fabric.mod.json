@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "aurore_weather",
+  "version": "${version}",
+  "name": "Aurore Weather",
+  "description": "Real wind, waves and thunderstorms. Wind pushes boats, swimmers, items and arrows; waves grow with rain and storms; thunder travels at the speed of sound; far-away lightning, sea spray, blowing leaves and wind sound. With the Aurore Ultra shader, boats ride the real waves and huge waves roll far out at sea in the rain. Lively animations: zombies shamble, players and mobs lean, punch, flinch and fall when they die; sand and snow kick up under your feet, dust on landing, debris when blocks break.",
+  "authors": ["Faissal"],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/aurore-weather",
+    "sources": "https://github.com/luciencard/aurore-weather",
+    "issues": "https://github.com/luciencard/aurore-weather/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/aurore_weather/icon.png",
+  "environment": "*",
+  "entrypoints": { "main": ["com.faissal.auroreweather.fabric.AuroreWeatherFabric"] },
+  "mixins": ["aurore_weather.mixins.json"${devMixin}],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "${mcRange}", "java": ">=25" },
+  "suggests": { "iris": "*" }
+}

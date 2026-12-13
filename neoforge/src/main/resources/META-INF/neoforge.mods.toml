@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+issueTrackerURL="https://github.com/luciencard/aurore-weather/issues"
+
+[[mods]]
+modId="aurore_weather"
+version="${mod_version}"
+displayName="Aurore Weather"
+iconFile="assets/aurore_weather/icon.png"
+# works on the client alone; also install it on the server so wind pushes items and mobs
+displayTest="IGNORE_ALL_VERSION"
+authors="Faissal"
+displayURL="https://modrinth.com/mod/aurore-weather"
+description='''
+Real wind, waves and thunderstorms, plus lively animations. Wind pushes boats, swimmers, items and arrows; waves grow with rain and storms, huge waves far out at sea; thunder travels at the speed of sound; zombies shamble, players and mobs lean, punch, flinch and fall when they die; sand and snow kick up under your feet.
+'''
+
+[[mixins]]
+config="aurore_weather.mixins.json"
+[[dependencies.aurore_weather]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_min},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.aurore_weather]]
+    modId="minecraft"
+    type="required"
+    versionRange="${mc_range}"
+    ordering="NONE"
+    side="BOTH"
