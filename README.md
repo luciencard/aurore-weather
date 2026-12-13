@@ -2,7 +2,7 @@
 
 ![Aurore Weather](docs/storm.jpg)
 
-**Vrai vent, vraies vagues et orages réalistes pour Minecraft.** Fabric · Minecraft 26.4 · par l'auteur d'[Aurore Ultra](https://modrinth.com/shader/aurore-ultra).
+**Vrai vent, vraies vagues et orages réalistes pour Minecraft.** Fabric · Minecraft 26.3 et 26.4 · par l'auteur d'[Aurore Ultra](https://modrinth.com/shader/aurore-ultra).
 
 **[Français](#-français)** · **[English](#-english)**
 
@@ -24,8 +24,8 @@
 Le vent est calculé de la même façon par le mod et par le shader Aurore Ultra : les arbres, la pluie en biais, les vagues et les bateaux vont **tous dans le même sens**.
 
 ### Installation
-1. Installez **Fabric Loader** pour Minecraft 26.4.
-2. Mettez `aurore-weather-1.0.0+26.4.jar` dans le dossier `mods`.
+1. Installez **Fabric Loader** pour Minecraft 26.4 ou 26.3.
+2. Mettez `aurore-weather-1.0.0+26.4.jar` (ou `+26.3` pour Minecraft 26.3) dans le dossier `mods`.
 3. Conseillé : [Iris](https://modrinth.com/mod/iris) + [Sodium](https://modrinth.com/mod/sodium) + le shader [Aurore Ultra](https://modrinth.com/shader/aurore-ultra) 1.1 ou plus, pour voir les vagues.
 
 Pas besoin de Fabric API. En multijoueur, installez le mod aussi sur le serveur pour que le vent pousse les objets et les animaux ; sans lui, il agit seulement sur vous et votre bateau.
@@ -62,7 +62,7 @@ Le fichier `config/aurore-weather.json` est créé au premier lancement. Changez
 
 The mod and the Aurore Ultra shader share the same wind formula, so trees, slanted rain, waves and boats all move the same way.
 
-**Install:** Fabric Loader for Minecraft 26.4, drop the jar in `mods`. Recommended: Iris + Sodium + Aurore Ultra 1.1+. No Fabric API needed. On servers, install it server-side too so wind pushes items and mobs. Settings: `config/aurore-weather.json` (table above).
+**Install:** Fabric Loader for Minecraft 26.4 or 26.3, drop the matching jar in `mods`. Recommended: Iris + Sodium + Aurore Ultra 1.1+. No Fabric API needed. On servers, install it server-side too so wind pushes items and mobs. Settings: `config/aurore-weather.json` (table above).
 
 ## License
 [MIT](LICENSE) © Faissal

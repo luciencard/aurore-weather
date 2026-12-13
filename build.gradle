@@ -3,7 +3,11 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
-version = "${project.mod_version}+${project.minecraft_version}"
+// pick the Minecraft version with -Pmc=26.3 (default: minecraft_version)
+def mcVersion = project.findProperty('mc') ?: project.minecraft_version
+def mcRange = [ '26.4': '>=26.4 <26.5', '26.3': '>=26.3 <26.4' ][mcVersion] ?: "~${mcVersion}"
+
+version = "${project.mod_version}+${mcVersion}"
 group = 'com.faissal.auroreweather'
 base { archivesName = 'aurore-weather' }
 
@@ -17,7 +21,7 @@ loom {
 	runs {
 		client {
 			// shared test game (has Iris, Sodium and the Aurore shaders)
-			runDir = '../custom-scoreboard/fabric/run'
+			runDir = mcVersion == '26.4' ? '../custom-scoreboard/fabric/run' : "run-${mcVersion}"
 			programArgs '--width', '1280', '--height', '720'
 			if (project.hasProperty('playerName')) programArgs '--username', project.playerName
 			if (project.hasProperty('world')) programArgs '--quickPlaySingleplayer', project.world
@@ -26,12 +30,12 @@ loom {
 }
 
 dependencies {
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	minecraft "com.mojang:minecraft:${mcVersion}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 }
 
 processResources {
-	def props = [version: project.mod_version, devMixin: project.hasProperty('dev') ? ', "aurore_weather.dev.mixins.json"' : '']
+	def props = [version: project.mod_version, mcRange: mcRange, devMixin: project.hasProperty('dev') ? ', "aurore_weather.dev.mixins.json"' : '']
 	inputs.properties props
 	filesMatching('fabric.mod.json') { expand props }
 }

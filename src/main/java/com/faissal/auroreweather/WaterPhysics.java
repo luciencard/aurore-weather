@@ -9,6 +9,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
 
 /** Wind-driven currents, storm waves and wind on things in the air. Runs where the entity is simulated. */
 public final class WaterPhysics {
@@ -40,7 +41,7 @@ public final class WaterPhysics {
 				double a = 0.0028 * s * s * g;
 				if (e instanceof Player) a *= 0.6;
 				else if (e instanceof AbstractBoat) a *= 1.4;
-				e.addDeltaMovement(dx * a, 0.0, dz * a);
+				e.addDeltaMovement(new Vec3(dx * a, 0.0, dz * a));
 			}
 			if (c.stormWaves && !(e instanceof AbstractBoat) && !(e instanceof ItemEntity)) {
 				double storm = Wind.storm(level, 1.0f);
@@ -48,7 +49,7 @@ public final class WaterPhysics {
 					// passing waves lift you up and push you forward, then let you down
 					double ph = level.getGameTime() * 0.16 - (e.getX() * dx + e.getZ() * dz) * 0.42;
 					double k = storm * Math.min(c.windStrength, 2.0);
-					e.addDeltaMovement(dx * Math.cos(ph) * 0.006 * k, Math.sin(ph) * 0.013 * k, dz * Math.cos(ph) * 0.006 * k);
+					e.addDeltaMovement(new Vec3(dx * Math.cos(ph) * 0.006 * k, Math.sin(ph) * 0.013 * k, dz * Math.cos(ph) * 0.006 * k));
 				}
 			}
 		} else if (c.windPush && !e.onGround()) {
@@ -58,7 +59,7 @@ public final class WaterPhysics {
 			else if (e instanceof Player p) a = p.isFallFlying() ? 0.0025 : 0.0006;
 			if (a > 0.0) {
 				a *= s * s * g;
-				e.addDeltaMovement(dx * a, 0.0, dz * a);
+				e.addDeltaMovement(new Vec3(dx * a, 0.0, dz * a));
 			}
 		}
 	}
